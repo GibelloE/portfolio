@@ -19,6 +19,9 @@ const destapaAlPasar = window.matchMedia('(hover: hover) and (pointer: fine) and
 const aPantallaCompleta = window.matchMedia('(hover: none), (max-width: 47.99rem)');
 let serie = 0;
 
+/** ¿Acá las tapas se abren en su lugar (con mouse, en pantalla ancha) y no a pantalla completa? */
+export const seAbreEnSuLugar = () => !aPantallaCompleta.matches;
+
 function tirador() {
   return h(
     'span',

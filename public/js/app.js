@@ -11,6 +11,7 @@ import { destape, escalonar } from './destape.js';
 import { activarLupa, figuraDeCaptura } from './capturas.js';
 import { crearVisual } from './visuales.js';
 import { crearDetalle } from './detalle.js';
+import { tapaEspecial } from './especial.js';
 
 /* ---------- El contenido, en cada idioma ---------- */
 
@@ -128,6 +129,23 @@ function pintarInicio(perfil, estreno) {
 
 /* ---------- Productos: un rectángulo por producto, con su puerta ---------- */
 
+/**
+ * Va al detalle de un producto desde una bóveda de la lista.
+ * @param {object} tapa  la bóveda desde la que se pide
+ * @param {object} [como]  cómo abre el detalle (ver `abrir` en detalle.js)
+ */
+function irAlDetalle(tapa, abrir, id, como) {
+  if (!tapa.aPantallaCompleta()) {
+    abrir(id, 'empujar', como);
+    return;
+  }
+  // En el celular la bóveda está abierta a pantalla completa: el detalle ocupa su lugar
+  // (también en el historial), así al volver se llega directo a la lista de productos.
+  // La bóveda se cierra sola cuando el detalle ya terminó de taparla.
+  abrir(id, 'reemplazar', como);
+  setTimeout(() => tapa.fijar(false), sinMovimiento() ? 0 : 650);
+}
+
 function panelDeProducto(producto, i, abrir, estreno) {
   // En la tarjeta van tres cifras, con su etiqueta corta; el detalle las explica enteras.
   const cifras = producto.cifras.slice(0, 3).map((c) => cifra({ ...c, etiqueta: c.corta ?? c.etiqueta }));
@@ -140,7 +158,7 @@ function panelDeProducto(producto, i, abrir, estreno) {
       h('p', { class: 'destacado' }, icono(producto.iconoDestacado ?? 'enchufe'), producto.destacado),
     h(
       'button',
-      { class: 'boton', type: 'button', on: { click: () => verFunciones() } },
+      { class: 'boton', type: 'button', on: { click: () => irAlDetalle(tapa, abrir, producto.id) } },
       t('productos.verFunciones'),
       icono('flecha', 'flecha'),
     ),
@@ -176,26 +194,28 @@ function panelDeProducto(producto, i, abrir, estreno) {
     alDestapar: () => cifras.forEach((c) => c.animar()),
   });
 
-  function verFunciones() {
-    if (!tapa.aPantallaCompleta()) {
-      abrir(producto.id);
-      return;
-    }
-    // En el celular la bóveda está abierta a pantalla completa: el detalle ocupa su lugar
-    // (también en el historial), así al volver se llega directo a la lista de productos.
-    // La bóveda se cierra sola cuando el detalle ya terminó de taparla.
-    abrir(producto.id, 'reemplazar');
-    setTimeout(() => tapa.fijar(false), sinMovimiento() ? 0 : 650);
-  }
-
   // Al cambiar de idioma el panel ya está a la vista: no vuelve a entrar de costado.
   return h('div', { class: estreno ? null : 'visible', data: { revelar: i % 2 === 0 ? 'izq' : 'der' } }, tapa.el);
 }
 
+/**
+ * Horus, el módulo de IA de FRIGO, tiene su propia bóveda en la lista, justo después de su
+ * producto: guarda lo esencial, y su botón abre el detalle del producto directo en Horus.
+ */
+function panelEspecial(producto, abrir, estreno) {
+  const tapa = tapaEspecial(producto.especial, {
+    asoma: estreno,
+    verMas: (laTapa) => irAlDetalle(laTapa, abrir, producto.id, { enEspecial: true }),
+  });
+  return h('div', { class: estreno ? null : 'visible', data: { revelar: 'arriba' } }, tapa.el);
+}
+
 function pintarProductos(productos, abrir, estreno) {
-  document
-    .getElementById('productos-lista')
-    .replaceChildren(...productos.map((producto, i) => panelDeProducto(producto, i, abrir, estreno)));
+  const paneles = productos.flatMap((producto, i) => [
+    panelDeProducto(producto, i, abrir, estreno),
+    producto.especial && panelEspecial(producto, abrir, estreno),
+  ]);
+  document.getElementById('productos-lista').replaceChildren(...paneles.filter(Boolean));
 }
 
 /** Las bases técnicas con las que se desarrollan los productos: a la vista, sin tapa. */

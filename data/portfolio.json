@@ -209,7 +209,7 @@
       "nombre": "Cobro Flotante",
       "nombreCorto": "Cobro Flotante",
       "tipo": "App de escritorio · Windows 10/11",
-      "estado": "En uso en un comercio desde 09/2026 · v0.97",
+      "estado": "En uso en un comercio desde 09/2026 · +20 versiones publicadas",
       "pregunta": "¿Qué es Cobro Flotante?",
       "bajada": "Pantalla de cobro para el mostrador.",
       "resumen": "Un ícono flotante siempre visible carga el importe. En un segundo monitor el cliente ve el total y el alias para transferir, o las formas de pago ya calculadas. Verifica la transferencia en Mercado Pago y cierra con un cartel de PAGO RECIBIDO.",
@@ -455,16 +455,16 @@
           "etiqueta": "módulos, en el orden de la producción"
         },
         {
-          "valor": 82,
-          "sufijo": " / 88",
+          "valor": 87,
+          "sufijo": " / 96",
           "corta": "tareas completas",
           "etiqueta": "tareas del roadmap completas"
         },
         {
-          "valor": 95,
+          "valor": 92,
           "sufijo": " %",
           "corta": "criterios verificados",
-          "etiqueta": "de los criterios de aceptación verificados (308 de 323)"
+          "etiqueta": "de los criterios de aceptación verificados (330 de 357)"
         },
         {
           "valor": 300,
@@ -715,17 +715,19 @@
         "pie": "Modo autoelevador · datos de la demo"
       },
       "especial": {
-        "id": "frigo-vision",
-        "nombre": "FRIGO Visión",
+        "id": "horus",
+        "nombre": "Horus",
         "lema": "Control de calidad impulsado por IA",
-        "tipo": "Módulo extra · en investigación",
+        "tipo": "Módulo de IA de FRIGO · en desarrollo",
         "bajada": "El analizador de fallas de FRIGO: cámaras en vivo sobre la línea de producción.",
         "puntos": [
           "Cámaras fijas miran la fruta mientras pasa por la línea y miden las fallas visibles: golpe, rameo, color, asolado y daño de insecto.",
           "Cruza cada medición con lo que FRIGO ya sabe: el lote, el productor, el calibre y la categoría de cada tambor.",
           "Marca posibles plagas para revisar: la IA propone y una persona de calidad decide.",
           "Avisa cuando la línea se desvía, con un gráfico de control por tambor cada 15 minutos.",
-          "Compara lo declarado con lo que vio la cámara, productor por productor, y a qué destinos puede ir cada lote."
+          "Compara lo declarado con lo que vio la cámara, productor por productor, y a qué destinos puede ir cada lote.",
+          "Ya funciona en la demo de FRIGO, dentro de Empaque y con cámaras simuladas: objetivos por cliente, reglas por destino y lecturas que se comparan solas con el objetivo.",
+          "El programa de captura para la PC de la planta saca fotos de la línea para entrenar la IA: está en desarrollo, probado con una cinta simulada."
         ],
         "nota": "Mide lotes: no clasifica ni expulsa fruta, y no reemplaza la inspección oficial.",
         "etapas": [
@@ -739,11 +741,11 @@
         "estado": "Etapa 1 de 5 cumplida",
         "capturas": [
           {
-            "src": "img/capturas/frigo/vision.webp",
-            "mini": "img/capturas/frigo/vision-mini.webp",
+            "src": "img/capturas/frigo/horus.webp",
+            "mini": "img/capturas/frigo/horus-mini.webp",
             "ancho": 1280,
             "alto": 720,
-            "alt": "Panel de ejemplo de FRIGO Visión: fruta vista, porcentaje con defecto, cuatro cámaras en vivo y los defectos por tipo.",
+            "alt": "Panel de ejemplo de Horus: fruta vista, porcentaje con defecto, cuatro cámaras en vivo y los defectos por tipo.",
             "pie": "Panel de ejemplo · simulación: ninguna cifra es real",
             "sello": "Simulación"
           }

@@ -2,12 +2,13 @@
 // Cada función es un rectángulo con una pregunta; al pasar el mouse (o tocarlo) la tapa
 // se corre de costado y deja ver cómo funciona.
 
-import { h, s, cifra, dosCifras, alVer, sinMovimiento, trabarFondo } from './dom.js';
+import { h, cifra, dosCifras, alVer, sinMovimiento, trabarFondo } from './dom.js';
 import { icono } from './iconos.js';
 import { t } from './idioma.js';
-import { destape, escalonar } from './destape.js';
+import { destape, escalonar, seAbreEnSuLugar } from './destape.js';
 import { galeria } from './capturas.js';
 import { crearVisual } from './visuales.js';
+import { tapaEspecial } from './especial.js';
 
 const PREFIJO_URL = '#ver-';
 
@@ -15,8 +16,12 @@ const PREFIJO_URL = '#ver-';
 // cambió el idioma, no: sólo cambian los textos.
 let estrenando = true;
 
-/** La tapa de una función y lo que hay debajo. */
-function tapaDeFuncion(funcion, i) {
+/**
+ * La tapa de una función y lo que hay debajo.
+ * @param {number} i      qué función es: le da el número y el lado hacia el que se corre
+ * @param {number} orden  su lugar entre todas las tapas del detalle
+ */
+function tapaDeFuncion(funcion, i, orden) {
   const cabeza = h(
     'div',
     { class: 'funcion__cabeza' },
@@ -59,78 +64,6 @@ function tapaDeFuncion(funcion, i) {
     direccion: i % 2 === 0 ? 'izq' : 'der',
     // Con capturas ocupa todo el ancho: el texto de un lado y las pantallas del otro.
     clase: capturas ? 'destape--funcion destape--ancho' : 'destape--funcion',
-    orden: i + 1,
-    asoma: estrenando,
-  });
-}
-
-/* ---------- La bóveda de FRIGO Visión ----------
-   Tiene aspecto propio: no es una tapa que se corre sino una compuerta verde de dos hojas
-   que se separan, con el lente de una cámara y un láser que la recorre. El título va a
-   la vista, como en las demás. */
-
-function tapaEspecial(especial, orden) {
-  // El lente: un ojo de cámara que mira desde la compuerta.
-  const lente = s(
-    'svg',
-    { class: 'esp-lente', viewBox: '0 0 100 100', 'aria-hidden': 'true' },
-    s('circle', { cx: 50, cy: 50, r: 46, class: 'esp-lente__aro' }),
-    s('circle', { cx: 50, cy: 50, r: 33, class: 'esp-lente__iris' }),
-    s('circle', { cx: 50, cy: 50, r: 13, class: 'esp-lente__pupila' }),
-    s('path', { d: 'M50 4v12M50 84v12M4 50h12M84 50h12', class: 'esp-lente__marcas' }),
-  );
-
-  const etapas = h(
-    'ol',
-    { class: 'etapas', 'aria-label': t('especial.etapas') },
-    especial.etapas.map((etapa, n) =>
-      h(
-        'li',
-        { class: n < especial.etapaActual ? 'hecha' : null },
-        h('span', { text: dosCifras(n + 1) }),
-        etapa,
-        n < especial.etapaActual && h('span', { class: 'oculto', text: t('especial.cumplida') }),
-      ),
-    ),
-  );
-
-  const texto = escalonar([
-    h('p', { class: 'rotulo', text: especial.tipo }),
-    h('h4', { class: 'esp-nombre neon', text: especial.nombre }),
-    h('p', { class: 'esp-lema', text: especial.lema }),
-    h('p', { class: 'esp-bajada', text: especial.bajada }),
-    h('ul', { class: 'puntos' }, especial.puntos.map((punto) => h('li', { text: punto }))),
-    h('p', { class: 'esp-nota', text: especial.nota }),
-    h('div', { class: 'esp-estado' }, h('p', { class: 'rotulo', text: especial.estado }), etapas),
-  ]);
-  const lado = escalonar([crearVisual('vision'), galeria(especial.capturas)]);
-
-  return destape({
-    // Lo que anuncia el botón de la tapa: el título entero.
-    pregunta: `${especial.nombre}: ${especial.lema}`,
-    // A pantalla completa el título ya va adentro, en grande: la barra pregunta, como las demás.
-    titular: t('especial.titular', { nombre: especial.nombre }),
-    tapaPropia: [
-      h('span', { class: 'esp-hoja esp-hoja--izq', 'aria-hidden': 'true' }),
-      h('span', { class: 'esp-hoja esp-hoja--der', 'aria-hidden': 'true' }),
-      h(
-        'span',
-        { class: 'esp-centro', 'aria-hidden': 'true' },
-        lente,
-        h('span', { class: 'esp-sobre', text: especial.tipo }),
-        h('span', { class: 'esp-titulo neon', text: especial.nombre }),
-        h('span', { class: 'esp-subtitulo', text: especial.lema }),
-        h(
-          'span',
-          { class: 'esp-pista' },
-          h('span', { class: 'solo-mouse', text: t('tapa.pistaMouse') }),
-          h('span', { class: 'solo-tactil', text: t('tapa.pistaTactil') }),
-        ),
-      ),
-      h('span', { class: 'esp-laser', 'aria-hidden': 'true' }),
-    ],
-    contenido: h('div', { class: 'esp-cuerpo' }, h('div', { class: 'esp-texto' }, texto), h('div', { class: 'esp-lado' }, lado)),
-    clase: 'destape--especial destape--ancho acento-verde',
     orden,
     asoma: estrenando,
   });
@@ -195,6 +128,7 @@ export function crearDetalle(iniciales) {
   const posicion = document.getElementById('detalle-posicion');
   let cerrando = false;
   let mostrado = null; // el producto que está pintado ahora
+  let especial = null; // la bóveda de Horus del producto pintado, si la tiene
   let soltarFondo = null;
 
   /** @param {boolean} estreno  se abre el producto (entra animado), o sólo cambió el idioma */
@@ -230,11 +164,14 @@ export function crearDetalle(iniciales) {
     const cifras = producto.cifras.map(cifra);
     const listaCifras = h('ul', { class: 'cifras d-cifras', 'aria-label': t('cifras') }, cifras.map((c) => c.el));
 
+    // La bóveda de Horus va primera, apenas después del problema: es la función que se destaca.
+    especial = producto.especial ? tapaEspecial(producto.especial, { orden: 1, asoma: estrenando }) : null;
+    const antes = especial ? 2 : 1; // las tapas que van antes de las funciones
     const tapas = [
       tapaDelProblema(producto),
-      ...producto.funciones.map(tapaDeFuncion),
-      producto.especial && tapaEspecial(producto.especial, producto.funciones.length + 1),
-      tapaDeComoEstaHecho(producto, producto.funciones.length + 2),
+      especial,
+      ...producto.funciones.map((funcion, n) => tapaDeFuncion(funcion, n, n + antes)),
+      tapaDeComoEstaHecho(producto, producto.funciones.length + antes),
     ].filter(Boolean);
     const fijarTodas = (valor) => () => tapas.forEach((tapa) => tapa.fijar(valor));
 
@@ -288,8 +225,22 @@ export function crearDetalle(iniciales) {
     alVer(listaCifras, () => cifras.forEach((c) => c.animar()));
   }
 
-  /** @param {'empujar' | 'reemplazar' | 'nada'} historial */
-  function abrir(id, historial = 'empujar') {
+  /** Deja la bóveda de Horus a la vista, debajo de la barra. Con mouse, además, ya abierta. */
+  function mostrarEspecial() {
+    if (!especial) return;
+    const barra = dialogo.querySelector('.detalle__barra').offsetHeight;
+    const hasta = especial.el.getBoundingClientRect().top - dialogo.getBoundingClientRect().top;
+    dialogo.scrollTop += hasta - barra - 16;
+    // En el celular no: ahí se abre con un toque, a pantalla completa, sin crecer hacia abajo.
+    if (seAbreEnSuLugar()) especial.fijar(true);
+  }
+
+  /**
+   * @param {'empujar' | 'reemplazar' | 'nada'} historial
+   * @param {object} [como]
+   * @param {boolean} [como.enEspecial]  se llega por el botón de Horus: el detalle abre en su bóveda
+   */
+  function abrir(id, historial = 'empujar', { enEspecial = false } = {}) {
     const producto = productos.find((p) => p.id === id);
     if (!producto) return;
     pintar(producto);
@@ -299,6 +250,7 @@ export function crearDetalle(iniciales) {
       soltarFondo = trabarFondo();
     }
     dialogo.scrollTop = 0;
+    if (enEspecial) mostrarEspecial();
 
     const estado = { producto: id };
     if (historial === 'empujar') history.pushState(estado, '', PREFIJO_URL + id);

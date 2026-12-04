@@ -31,7 +31,7 @@ export const TEXTOS = {
     'productos.rotulo': '01 — Productos',
     'productos.titulo1': 'Mis',
     'productos.titulo2': 'productos',
-    'productos.bajada': 'Tres sistemas propios, pensados a partir de problemas reales.',
+    'productos.bajada': 'Tres sistemas propios y un módulo de IA, pensados a partir de problemas reales.',
     'productos.pistaMouse': 'Pasá el mouse por cada uno y la tapa se corre.',
     'productos.pistaTactil': 'Tocá cada uno: la puerta se corre y se abre a pantalla completa.',
     'productos.verFunciones': 'Ver funciones',
@@ -80,6 +80,7 @@ export const TEXTOS = {
     'especial.titular': '¿Qué es {nombre}?',
     'especial.etapas': 'Etapas del proyecto',
     'especial.cumplida': ' (cumplida)',
+    'especial.verMas': 'Ver cómo funciona',
 
     'captura.real': 'Captura real',
     'captura.ampliar': 'Ampliar: {pie}',
@@ -137,7 +138,7 @@ export const TEXTOS = {
     'productos.rotulo': '01 — Products',
     'productos.titulo1': 'My',
     'productos.titulo2': 'products',
-    'productos.bajada': 'Three systems of my own, built around real problems.',
+    'productos.bajada': 'Three systems of my own and an AI module, built around real problems.',
     'productos.pistaMouse': 'Hover over each one and the cover slides away.',
     'productos.pistaTactil': 'Tap each one: the door slides open and it goes full screen.',
     'productos.verFunciones': 'See features',
@@ -186,6 +187,7 @@ export const TEXTOS = {
     'especial.titular': 'What is {nombre}?',
     'especial.etapas': 'Project stages',
     'especial.cumplida': ' (completed)',
+    'especial.verMas': 'See how it works',
 
     'captura.real': 'Real screenshot',
     'captura.ampliar': 'Enlarge: {pie}',

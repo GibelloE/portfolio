@@ -2553,10 +2553,11 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   }
 }
 
-/* --- La bóveda de FRIGO Visión ---
+/* --- La bóveda de Horus, el módulo de IA de FRIGO ---
    Tiene aspecto propio. No es una puerta que se corre: es una compuerta verde de dos hojas
-   que encastran en zigzag y se separan, con el lente de una cámara y un láser que la
-   recorre. El título va a la vista, en el medio. */
+   que encastran en zigzag y se separan, con el ojo de Horus dentro de un lente y un láser
+   que la recorre. El título va a la vista, en el medio.
+   Sale en la lista de productos (después de FRIGO) y en el detalle de FRIGO. */
 
 .destape--especial {
   --tirador: 2.6rem;
@@ -2653,10 +2654,12 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   transition: opacity 0.2s;
 }
 
-/* El lente: un ojo de cámara que mira desde la compuerta. */
+/* La marca: el ojo de Horus dentro del lente de una cámara, que mira desde la compuerta.
+   Las medidas del dibujo van sobre 48 unidades, como en FRIGO. */
 .esp-lente {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: visible;
   filter: drop-shadow(0 0 6px rgb(var(--acento-rgb) / 0.8));
 }
 
@@ -2664,22 +2667,37 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
 .esp-lente path {
   fill: none;
   stroke: rgb(var(--acento-rgb));
-  stroke-width: 2.5;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.esp-lente__iris {
-  stroke-dasharray: 7 5;
-  transform-origin: 50px 50px;
+/* El aro del lente, partido en dos arcos: gira mientras la cámara mide. */
+.esp-lente__aro {
+  stroke-dasharray: 72 16 31 16;
+  transform-origin: 24px 24px;
   animation: esp-girar 9s linear infinite;
 }
 
-.esp-lente .esp-lente__pupila {
+/* El iris, encendido, y el resplandor que late a su alrededor. */
+.esp-lente .esp-lente__iris,
+.esp-lente .esp-lente__halo {
+  stroke: none;
   fill: rgb(var(--acento-rgb));
-  animation: latido 2.4s ease-in-out infinite;
+}
+
+.esp-lente .esp-lente__halo {
+  opacity: 0.22;
+  transform-origin: 21.5px 22.9px;
+  animation: esp-halo 2.4s ease-in-out infinite;
 }
 
 @keyframes esp-girar {
   to { transform: rotate(360deg); }
+}
+
+@keyframes esp-halo {
+  50% { opacity: 0.5; transform: scale(1.25); }
 }
 
 /* El título, a la vista: qué es, cómo se llama y qué hace. */
@@ -2687,6 +2705,7 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   font: 500 0.72rem/1.4 var(--f-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: rgb(var(--acento-rgb));
 }
 
@@ -2770,6 +2789,22 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   align-content: start;
   gap: 1rem;
   min-width: 0;
+}
+
+/* En la lista de productos guarda lo esencial, centrado como en los demás: el texto con
+   su botón de un lado y la cámara del otro. */
+.esp-cuerpo--resumen {
+  align-items: center;
+}
+
+.esp-texto .boton {
+  justify-self: start;
+  margin-top: 0.3rem;
+}
+
+/* Si el rótulo no entra en un renglón, se parte parejo. */
+.esp-texto > .rotulo {
+  text-wrap: balance;
 }
 
 .esp-nombre {
@@ -3637,7 +3672,7 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   color: rgb(var(--acento-rgb));
 }
 
-/* --- FRIGO Visión: lo que ve una cámara sobre la línea (ciclo de 8 s) --- */
+/* --- Horus: lo que ve una cámara sobre la línea (ciclo de 8 s) --- */
 
 .v-vision {
   display: grid;
@@ -3836,7 +3871,7 @@ html[data-idioma="en"]:not(.con-contenido) [data-dato] {
   }
 }
 
-/* En pantallas angostas la bóveda de FRIGO Visión deja más lugar para leer: franjas más finas. */
+/* En pantallas angostas la bóveda de Horus deja más lugar para leer: franjas más finas. */
 @media (max-width: 47.99rem) {
   .destape--especial {
     --tirador: 2.1rem;

@@ -209,7 +209,7 @@
       "nombre": "Cobro Flotante",
       "nombreCorto": "Cobro Flotante",
       "tipo": "Desktop app · Windows 10/11",
-      "estado": "In use at a shop since 09/2026 · v0.97",
+      "estado": "In use at a shop since 09/2026 · 20+ releases published",
       "pregunta": "What is Cobro Flotante?",
       "bajada": "A payment display for the shop counter.",
       "resumen": "An always-visible floating icon takes the amount. On a second monitor the customer sees the total and the alias to transfer to (the account's handle), or the payment options already worked out. It verifies the transfer in Mercado Pago and closes with a PAGO RECIBIDO (payment received) banner.",
@@ -455,16 +455,16 @@
           "etiqueta": "modules, in the order of production"
         },
         {
-          "valor": 82,
-          "sufijo": " / 88",
+          "valor": 87,
+          "sufijo": " / 96",
           "corta": "tasks completed",
           "etiqueta": "roadmap tasks completed"
         },
         {
-          "valor": 95,
+          "valor": 92,
           "sufijo": "%",
           "corta": "criteria verified",
-          "etiqueta": "of the acceptance criteria verified (308 of 323)"
+          "etiqueta": "of the acceptance criteria verified (330 of 357)"
         },
         {
           "valor": 300,
@@ -715,17 +715,19 @@
         "pie": "Forklift mode · demo data"
       },
       "especial": {
-        "id": "frigo-vision",
-        "nombre": "FRIGO Vision",
+        "id": "horus",
+        "nombre": "Horus",
         "lema": "AI-powered quality control",
-        "tipo": "Add-on module · in research",
+        "tipo": "FRIGO's AI module · in development",
         "bajada": "FRIGO's defect analyzer: live cameras over the production line.",
         "puntos": [
           "Fixed cameras watch the fruit as it moves along the line and measure the visible defects: bruising, limb rub, color, sunburn and insect damage.",
           "It cross-checks each measurement with what FRIGO already knows: the lot, the grower, and the size and grade of each drum.",
           "It flags possible pests for review: the AI suggests and a quality-control person decides.",
           "It warns when the line drifts, with a control chart per drum every 15 minutes.",
-          "It compares what was declared with what the camera saw, grower by grower, and which destinations each lot can go to."
+          "It compares what was declared with what the camera saw, grower by grower, and which destinations each lot can go to.",
+          "It already runs in the FRIGO demo, inside Packing and with simulated cameras: targets per customer, rules per destination and readings that are compared with the target automatically.",
+          "The capture program for the plant's PC takes photos of the line to train the AI: it is in development, tested with a simulated belt."
         ],
         "nota": "It measures lots: it does not sort or eject fruit, and it does not replace the official inspection.",
         "etapas": [
@@ -739,11 +741,11 @@
         "estado": "Stage 1 of 5 completed",
         "capturas": [
           {
-            "src": "img/capturas/frigo/vision.webp",
-            "mini": "img/capturas/frigo/vision-mini.webp",
+            "src": "img/capturas/frigo/horus.webp",
+            "mini": "img/capturas/frigo/horus-mini.webp",
             "ancho": 1280,
             "alto": 720,
-            "alt": "Sample FRIGO Vision dashboard: fruit seen, percentage with defects, four live cameras and the defects by type.",
+            "alt": "Sample Horus dashboard: fruit seen, percentage with defects, four live cameras and the defects by type.",
             "pie": "Sample dashboard · simulation: no figure is real",
             "sello": "Simulation"
           }

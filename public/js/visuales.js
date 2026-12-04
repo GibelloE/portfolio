@@ -141,7 +141,7 @@ const FRUTAS_EN_CAMARA = [
   [1, -7.3],
 ];
 
-/** FRIGO Visión: lo que ve una cámara sobre la línea, con la IA marcando una posible falla. */
+/** Horus: lo que ve una cámara sobre la línea, con la IA marcando una posible falla. */
 function vision() {
   return lienzo(
     'v-vision',

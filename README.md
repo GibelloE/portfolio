@@ -2,7 +2,8 @@
 
 Página personal: HTML, CSS y JavaScript sin librerías, servida con Node.js sin dependencias.
 Muestra lo básico del CV y tres productos (Cobro Flotante, FRIGO y Preparador de listas),
-cada uno con el resumen animado de sus funciones. Está en español y en inglés.
+cada uno con el resumen animado de sus funciones, y Horus, el módulo de IA de FRIGO, con su
+propia bóveda. Está en español y en inglés.
 
 **En línea:** https://gibelloe.github.io/portfolio/ · en inglés: https://gibelloe.github.io/portfolio/?lang=en
 
@@ -38,7 +39,8 @@ comando muestra siempre la actual. Sólo se ve dentro de esa red, y mientras el 
 | Estructura de la página | `public/index.html` |
 | Colores, fuentes y animaciones | `public/css/styles.css` (las variables están arriba de todo) |
 | Las tapas (bóvedas) que se corren al pasar el mouse o al tocarlas | `public/js/destape.js` |
-| El detalle de cada producto y la bóveda de FRIGO Visión | `public/js/detalle.js` |
+| El detalle de cada producto | `public/js/detalle.js` |
+| La bóveda de Horus (en la lista de productos y en el detalle de FRIGO) | `public/js/especial.js` |
 | Las capturas reales y la lupa que las amplía | `public/js/capturas.js`, imágenes en `public/img/capturas/` |
 | Los dibujos animados de cada producto | `public/js/visuales.js` y la sección 9 de `styles.css` |
 | Lo que se abre a pantalla completa en el celular, y el botón Atrás | `public/js/interior.js` y `public/js/historial.js` |
@@ -90,11 +92,13 @@ En `data/portfolio.json` (y lo mismo, traducido, en `data/portfolio.en.json`):
 - **`captura`** (del producto) y **`capturas`** (de cada función) son las pantallas reales: `src` es la imagen
   entera, `mini` la miniatura 16:9, `alt` la descripción y `pie` lo que dice debajo. Una función con capturas
   ocupa todo el ancho. Para sumar una, poné los dos archivos `.webp` en `public/img/capturas/<producto>/`.
-- **`especial`** (hoy sólo en FRIGO) es la bóveda con aspecto propio de FRIGO Visión. Su título es el `nombre`
-  y, debajo, el `lema` ("Control de calidad impulsado por IA").
+- **`especial`** (hoy sólo en FRIGO) es la bóveda con aspecto propio de Horus, su módulo de IA. Su título es el
+  `nombre` y, debajo, el `lema` ("Control de calidad impulsado por IA"). `etapaActual` dice cuántas de las
+  `etapas` están cumplidas. En la lista de productos sale sin los `puntos` ni las `capturas`: van en el detalle.
 
 Las capturas de FRIGO son del recorrido de su demo (todo dice `[DEMO]`) y las de Cobro Flotante son la pantalla
 del cliente del programa con datos inventados. El Preparador de listas todavía no tiene: en su lugar va su dibujo.
+La de Horus es un panel de ejemplo, una simulación: lleva el sello "Simulación" en vez de "Captura real".
 
 ## Cómo está armado
 
@@ -104,8 +108,11 @@ del cliente del programa con datos inventados. El Preparador de listas todavía 
   (`interior.js`), sin mover la página. Se cierra con la cruz, con "Volver" o con el botón Atrás del
   celular (`historial.js`). "Destapar todo" las despliega en la página.
   Las de los productos son la puerta de una cámara: se corren de izquierda a derecha y sale niebla.
-- **Bóveda de FRIGO Visión**: distinta de las demás. Es una compuerta verde con el lente de una cámara y un
-  láser que la recorre; lleva el título a la vista y, al abrirla, se parte al medio.
+- **Bóveda de Horus** (`especial.js`): distinta de las demás. Es una compuerta verde con el ojo de Horus
+  dentro de un lente (la marca que lleva en FRIGO) y un láser que la recorre; lleva el título a la vista y,
+  al abrirla, se parte al medio. Sale dos veces: en la lista de productos, justo después de FRIGO, con lo
+  esencial y el botón "Ver cómo funciona"; y en el detalle de FRIGO, primera entre las funciones, con todo.
+  El botón abre el detalle directo en ella.
 - **Animaciones**: si Windows tiene los "Efectos de animación" apagados, la página no se queda quieta
   (las tapas parecerían rotas): se suaviza. El botón **Pausar** del menú frena todo y lo recuerda.
 - **Detalle de un producto**: un diálogo a pantalla completa. Queda en la dirección (`#ver-frigo`), así
